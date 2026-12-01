@@ -1,0 +1,438 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FemAI - Privacy Shield</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            {% if theme == "Rose" %}
+            --bg: #FFF7FA;
+            --primary: #D96C9B;
+            --dark: #963E68;
+            --soft: #FFEAF2;
+            --border: #F5DCE7;
+
+            {% elif theme == "Peach" %}
+            --bg: #FFF8F3;
+            --primary: #E58C63;
+            --dark: #A95535;
+            --soft: #FFF0E5;
+            --border: #F3DFD2;
+
+            {% elif theme == "Blue" %}
+            --bg: #F4F8FF;
+            --primary: #5689D8;
+            --dark: #315C9B;
+            --soft: #EAF2FF;
+            --border: #DCE8FA;
+
+            {% else %}
+            --bg: #F8F6FF;
+            --primary: #8055D9;
+            --dark: #51358F;
+            --soft: #F0EAFF;
+            --border: #E5DCF7;
+            {% endif %}
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px 12px;
+            background: var(--bg);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #393047;
+        }
+
+        .onboarding-container {
+            width: min(540px, 100%);
+            margin: 15px auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 23px;
+            box-shadow: 0 8px 30px rgba(60, 40, 80, 0.07);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 7px;
+            background: var(--soft);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 85.7%;
+            background: var(--primary);
+            border-radius: 20px;
+        }
+
+        .trust-icon {
+            width: 65px;
+            height: 65px;
+            margin: 28px auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--soft);
+            border-radius: 20px;
+            font-size: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .onboarding-subtitle {
+            text-align: center;
+            color: #81758D;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .privacy-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .privacy-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--soft);
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .privacy-content {
+            flex: 1;
+        }
+
+        .privacy-content h3,
+        .recovery-content h3 {
+            margin: 0 0 6px;
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        .privacy-content p,
+        .recovery-content p {
+            margin: 0;
+            color: #81758D;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Toggle switch */
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            background: #D8D2DF;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .switch input:checked + .slider {
+            background: var(--primary);
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(20px);
+        }
+
+        .pin-section {
+            margin-top: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pin-section label {
+            color: var(--dark);
+            font-size: 14px;
+            font-weight: 650;
+            margin-top: 5px;
+        }
+
+        .pin-section input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .pin-section input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--soft);
+        }
+
+        .trust-note {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: var(--soft);
+            border-radius: 13px;
+            padding: 15px;
+            margin: 22px 0;
+        }
+
+        .trust-note span {
+            font-size: 20px;
+        }
+
+        .trust-note p {
+            margin: 0;
+            color: var(--dark);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .error-message {
+            padding: 12px;
+            background: #FFF0F0;
+            color: #B91C1C;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .onboarding-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 13px;
+            background: var(--primary);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .onboarding-button:hover {
+            background: var(--dark);
+        }
+
+        .recovery-card {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 18px;
+            margin-top: 20px;
+            background: var(--soft);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .recovery-icon {
+            font-size: 28px;
+        }
+
+        .recovery-content {
+            flex: 1;
+        }
+
+        .recovery-content .onboarding-button {
+            margin-top: 15px;
+        }
+
+        @media (max-width: 480px) {
+            .onboarding-container {
+                padding: 22px 17px;
+            }
+
+            .privacy-card {
+                padding: 13px;
+                gap: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="onboarding-container">
+
+    <div class="progress-header">
+        <span>FemAI</span>
+        <span>6 of 7</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <div class="trust-icon">🔒</div>
+
+    <h1>Privacy Shield</h1>
+
+    <p class="onboarding-subtitle">
+        Add an extra layer of protection to keep your
+        personal health information private.
+    </p>
+
+    {% if error %}
+    <div class="error-message">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <!-- APP LOCK AND PIN FORM -->
+
+    <form method="POST" action="{{ url_for('privacy') }}">
+
+        <div class="privacy-card">
+
+            <div class="privacy-icon">🔐</div>
+
+            <div class="privacy-content">
+                <h3>App Lock</h3>
+                <p>
+                    Protect FemAI with a personal PIN when
+                    opening the application.
+                </p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox"
+                       name="app_lock"
+                       id="app_lock"
+                       value="1"
+                       {% if app_lock %}checked{% endif %}>
+                <span class="slider"></span>
+            </label>
+
+        </div>
+
+        <div class="pin-section">
+
+            <label for="pin">Create PIN (4 digits)</label>
+
+            <input type="password"
+                   id="pin"
+                   name="pin"
+                   placeholder="Enter 4-digit PIN"
+                   maxlength="4"
+                   pattern="[0-9]{4}"
+                   inputmode="numeric"
+                   autocomplete="new-password">
+
+            <label for="confirm_pin">Confirm PIN</label>
+
+            <input type="password"
+                   id="confirm_pin"
+                   name="confirm_pin"
+                   placeholder="Confirm your PIN"
+                   maxlength="4"
+                   pattern="[0-9]{4}"
+                   inputmode="numeric"
+                   autocomplete="new-password">
+
+        </div>
+
+        <div class="trust-note">
+            <span>🛡️</span>
+            <p>
+                Your PIN should be private. Never share it
+                with anyone.
+            </p>
+        </div>
+
+        <button type="submit" class="onboarding-button">
+            Continue →
+        </button>
+
+    </form>
+
+    <!-- RECOVERY KEY SECTION -->
+
+    <div class="recovery-card">
+
+        <span class="recovery-icon">🗝️</span>
+
+        <div class="recovery-content">
+
+            <h3>Recovery Key</h3>
+
+            <p>
+                Forgot your PIN? Generate a secure recovery
+                key to regain access to your FemAI account.
+            </p>
+
+            <form method="POST"
+                  action="{{ url_for('generate_recovery') }}">
+
+                <button type="submit" class="onboarding-button">
+                    Generate Recovery Key →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

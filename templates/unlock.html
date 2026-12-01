@@ -1,0 +1,149 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI | App Lock</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F5F0FF;
+            font-family: Arial, sans-serif;
+            color: #302744;
+            padding: 20px;
+        }
+
+        .unlock-card {
+            background: white;
+            width: 100%;
+            max-width: 390px;
+            padding: 35px 28px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(70,45,110,0.10);
+        }
+
+        .icon {
+            font-size: 48px;
+            background: #F0EAFF;
+            width: 85px;
+            height: 85px;
+            border-radius: 25px;
+            display: grid;
+            place-items: center;
+            margin: auto auto 20px;
+        }
+
+        h1 {
+            font-size: 25px;
+            color: #51358F;
+        }
+
+        p {
+            color: #8A8397;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #DCCFFA;
+            border-radius: 12px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 9px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 13px;
+            background: #8B5CF6;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #D43D65;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .forgot-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #8050D9;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="unlock-card">
+
+    <div class="icon">🔐</div>
+
+    <h1>Welcome Back!</h1>
+
+    <p>
+        Enter your personal 4-digit PIN
+        to access your FemAI account.
+    </p>
+
+    <form method="POST" action="{{ url_for('unlock') }}">
+
+        <input
+            type="password"
+            name="pin"
+            placeholder="••••"
+            maxlength="4"
+            minlength="4"
+            pattern="[0-9]{4}"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+            autofocus
+        >
+
+        <button type="submit">
+            Unlock FemAI →
+        </button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <a href="{{ url_for('recover_pin') }}" class="forgot-link">
+        Forgot PIN? Use Recovery Key
+    </a>
+
+</div>
+
+</body>
+</html>
+```

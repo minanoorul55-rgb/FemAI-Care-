@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI | Recover PIN</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #F5F0FF;
+            font-family: Arial, sans-serif;
+            color: #302744;
+        }
+
+        .recovery-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 35px 28px;
+            background: white;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(70,45,110,0.10);
+        }
+
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: auto;
+            display: grid;
+            place-items: center;
+            border-radius: 24px;
+            background: #F0EAFF;
+            font-size: 42px;
+        }
+
+        h1 {
+            color: #51358F;
+            font-size: 25px;
+        }
+
+        p {
+            color: #8A8397;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-top: 16px;
+            border: 1px solid #DCCFFA;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #8B5CF6;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 13px;
+            background: #8B5CF6;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .error {
+            margin-top: 15px;
+            color: #D43D65;
+            font-size: 13px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #8050D9;
+            text-decoration: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="recovery-card">
+
+    <div class="icon">🔑</div>
+
+    <h1>Recover Your PIN</h1>
+
+    <p>
+        Enter your 32-character Recovery Key
+        and create a new 4-digit PIN.
+    </p>
+
+    <form method="POST" action="{{ url_for('recover_pin') }}">
+
+        <input
+            type="text"
+            name="recovery_key"
+            placeholder="Enter Recovery Key"
+            maxlength="32"
+            minlength="32"
+            required
+            autocomplete="off"
+        >
+
+        <input
+            type="password"
+            name="new_pin"
+            placeholder="Enter New 4-digit PIN"
+            maxlength="4"
+            minlength="4"
+            pattern="[0-9]{4}"
+            inputmode="numeric"
+            required
+        >
+
+        <input
+            type="password"
+            name="confirm_pin"
+            placeholder="Confirm New PIN"
+            maxlength="4"
+            minlength="4"
+            pattern="[0-9]{4}"
+            inputmode="numeric"
+            required
+        >
+
+        <button type="submit">
+            Reset My PIN →
+        </button>
+
+    </form>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <a href="{{ url_for('unlock') }}" class="back-link">
+        ← Back to Unlock
+    </a>
+
+</div>
+
+</body>
+</html>

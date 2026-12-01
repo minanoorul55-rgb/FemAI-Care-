@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI | Recovery Key</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: #F5F0FF;
+            font-family: Arial, sans-serif;
+            color: #302744;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px 28px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(70,45,110,0.09);
+        }
+
+        .icon {
+            width: 85px;
+            height: 85px;
+            margin: auto auto 20px;
+            border-radius: 25px;
+            background: #F0EAFF;
+            display: grid;
+            place-items: center;
+            font-size: 42px;
+        }
+
+        h1 {
+            color: #51358F;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #8A8397;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .key-box {
+            background: #F7F3FF;
+            border: 1px dashed #A78BFA;
+            padding: 20px 12px;
+            border-radius: 15px;
+            margin: 25px 0 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .key-box p {
+            font-size: 11px;
+            color: #817493;
+            margin: 0 0 12px;
+        }
+
+        .key {
+            color: #51358F;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        button, .continue {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 13px;
+            background: #8B5CF6;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 13px;
+        }
+
+        button:hover, .continue:hover {
+            background: #7041D4;
+        }
+
+        .warning {
+            background: #FFF4E5;
+            color: #98631C;
+            border-radius: 13px;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .copied {
+            font-size: 12px;
+            color: #38845B;
+            min-height: 17px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="icon">🔑</div>
+
+    <h1>Your Recovery Key</h1>
+
+    <p class="description">
+        Your personal recovery key can help you reset
+        your FemAI PIN if you forget it.
+    </p>
+
+    <div class="key-box">
+
+        <p>YOUR RECOVERY KEY</p>
+
+        <div class="key" id="recoveryKey">{{ recovery_key }}</div>
+
+    </div>
+
+    <button type="button" onclick="copyRecoveryKey()">
+        📋 Copy Recovery Key
+    </button>
+
+    <div class="copied" id="copyMessage" aria-live="polite"></div>
+
+    <div class="warning">
+        ⚠️ <strong>Important:</strong>
+        Save this key somewhere private and secure.
+        Anyone who has this key may be able to reset your PIN.
+        Do not share it with anyone.
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="continue">
+        Continue to FemAI →
+    </a>
+
+</div>
+
+<script>
+    function copyRecoveryKey() {
+
+        const key = document.getElementById("recoveryKey").textContent;
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            navigator.clipboard.writeText(key)
+                .then(function () {
+                    document.getElementById("copyMessage").textContent =
+                        "Recovery key copied successfully!";
+                })
+                .catch(function () {
+                    document.getElementById("copyMessage").textContent =
+                        "Copy failed. Please select and copy the key manually.";
+                });
+
+        } else {
+            document.getElementById("copyMessage").textContent =
+                "Please select and copy the key manually.";
+        }
+    }
+</script>
+
+</body>
+</html>

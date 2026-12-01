@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI - Choose Your Theme</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            --bg: #F8F6FF;
+            --primary: #8055D9;
+            --dark: #51358F;
+            --soft: #F0EAFF;
+            --border: #E5DCF7;
+        }
+
+        {% if selected_theme == "Rose" %}
+        :root {
+            --bg: #FFF7FA;
+            --primary: #D96C9B;
+            --dark: #963E68;
+            --soft: #FFEAF2;
+            --border: #F5DCE7;
+        }
+        {% elif selected_theme == "Peach" %}
+        :root {
+            --bg: #FFF8F3;
+            --primary: #E58C63;
+            --dark: #A95535;
+            --soft: #FFF0E5;
+            --border: #F3DFD2;
+        }
+        {% elif selected_theme == "Blue" %}
+        :root {
+            --bg: #F4F8FF;
+            --primary: #5689D8;
+            --dark: #315C9B;
+            --soft: #EAF2FF;
+            --border: #DCE8FA;
+        }
+        {% endif %}
+
+        body {
+            background: var(--bg);
+            transition: background 0.3s ease;
+        }
+
+        .onboarding-container {
+            max-width: 520px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 35px rgba(50, 30, 80, 0.08);
+        }
+
+        .progress-fill {
+            background: var(--primary);
+        }
+
+        .trust-icon {
+            background: var(--soft);
+            color: var(--primary);
+            width: 65px;
+            height: 65px;
+            border-radius: 20px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            margin: 28px auto 18px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .onboarding-subtitle {
+            text-align: center;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .theme-option {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 20px 12px;
+            border: 2px solid #eee;
+            border-radius: 18px;
+            cursor: pointer;
+            background: white;
+            transition: 0.25s ease;
+        }
+
+        .theme-option:hover {
+            transform: translateY(-3px);
+        }
+
+        .theme-option.selected {
+            border-color: var(--primary);
+            background: var(--soft);
+        }
+
+        .theme-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px #00000020;
+        }
+
+        .purple-theme { background: #8055D9; }
+        .rose-theme { background: #D96C9B; }
+        .peach-theme { background: #E58C63; }
+        .blue-theme { background: #5689D8; }
+
+        .theme-option input {
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .theme-option strong {
+            color: #333;
+        }
+
+        .theme-option small {
+            color: #888;
+        }
+
+        .selected-theme-card,
+        .all-set-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px;
+            border-radius: 15px;
+            background: var(--soft);
+            margin: 18px 0;
+        }
+
+        .selected-theme-card > span {
+            font-size: 25px;
+        }
+
+        .selected-theme-card strong {
+            color: var(--dark);
+        }
+
+        .selected-theme-card p,
+        .all-set-card p {
+            margin: 5px 0 0;
+            font-size: 13px;
+            color: #777;
+            line-height: 1.5;
+        }
+
+        .all-set-card {
+            display: block;
+            text-align: center;
+            background: #fafafa;
+            border: 1px solid var(--border);
+            padding: 20px;
+        }
+
+        .all-set-card div {
+            font-size: 28px;
+        }
+
+        .all-set-card h2 {
+            color: var(--dark);
+            margin: 8px 0;
+        }
+
+        .onboarding-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .onboarding-button:hover {
+            background: var(--dark);
+        }
+
+        @media (max-width: 480px) {
+            .onboarding-container {
+                margin: 15px;
+                padding: 22px;
+            }
+
+            .theme-grid {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="onboarding-container">
+
+    <div class="progress-header">
+        <span>FemAI</span>
+        <span>7 of 7</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill progress-7"></div>
+    </div>
+
+    <div class="trust-icon">🎨</div>
+
+    <h1>Make FemAI yours</h1>
+
+    <p class="onboarding-subtitle">
+        Choose your favourite colour theme.
+        You can change it anytime from your profile.
+    </p>
+
+    <form method="POST" action="{{ url_for('theme') }}">
+
+        <div class="theme-grid">
+
+            <label class="theme-option {% if selected_theme == 'Purple' %}selected{% endif %}">
+                <div class="theme-circle purple-theme"></div>
+                <strong>Purple</strong>
+                <small>Lavender elegance</small>
+                <input type="radio" name="theme" value="Purple"
+                    {% if selected_theme == 'Purple' %}checked{% endif %}>
+            </label>
+
+            <label class="theme-option {% if selected_theme == 'Rose' %}selected{% endif %}">
+                <div class="theme-circle rose-theme"></div>
+                <strong>Rose</strong>
+                <small>Soft and warm</small>
+                <input type="radio" name="theme" value="Rose"
+                    {% if selected_theme == 'Rose' %}checked{% endif %}>
+            </label>
+
+            <label class="theme-option {% if selected_theme == 'Peach' %}selected{% endif %}">
+                <div class="theme-circle peach-theme"></div>
+                <strong>Peach</strong>
+                <small>Calm and bright</small>
+                <input type="radio" name="theme" value="Peach"
+                    {% if selected_theme == 'Peach' %}checked{% endif %}>
+            </label>
+
+            <label class="theme-option {% if selected_theme == 'Blue' %}selected{% endif %}">
+                <div class="theme-circle blue-theme"></div>
+                <strong>Blue</strong>
+                <small>Fresh and peaceful</small>
+                <input type="radio" name="theme" value="Blue"
+                    {% if selected_theme == 'Blue' %}checked{% endif %}>
+            </label>
+
+        </div>
+
+        <div class="selected-theme-card">
+            <span>🎨</span>
+            <div>
+                <strong id="selectedThemeName">
+                    {{ selected_theme or 'Purple' }} Theme Selected
+                </strong>
+                <p>Your preference will be saved to your FemAI profile.</p>
+            </div>
+        </div>
+
+        <div class="all-set-card">
+            <div>✨</div>
+            <h2>You're all set!</h2>
+            <p>
+                Your FemAI experience is ready.
+                Let's understand your cycle together.
+            </p>
+        </div>
+
+        <button type="submit" class="onboarding-button">
+            Enter FemAI →
+        </button>
+
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('input[name="theme"]').forEach(function(input) {
+        input.addEventListener('change', function() {
+
+            document.querySelectorAll('.theme-option').forEach(function(option) {
+                option.classList.remove('selected');
+            });
+
+            input.closest('.theme-option').classList.add('selected');
+
+            document.getElementById('selectedThemeName').textContent =
+                input.value + ' Theme Selected';
+        });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FemAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="splash-container">
+        <img src="{{ url_for('static', filename='femai-logo.png') }}"
+     alt="FemAI Logo"
+     class="logo">
+
+
+        <h1 class="title">FemAI</h1>
+
+        <p class="subtitle">
+            Your Smart Menstrual<br>
+            Health Assistant
+        </p>
+
+       <a href="{{ url_for('login') }}" class="get-started">
+    Get Started
+</a>
+    </div>
+
+</body>
+
+</html>

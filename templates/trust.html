@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FemAI - Trust & Privacy</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="onboarding-container">
+
+    <!-- Top Progress -->
+    <div class="progress-header">
+        <span>FemAI</span>
+        <span>1 of 7</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <!-- Icon -->
+    <div class="trust-icon">
+        🔐
+    </div>
+
+    <!-- Heading -->
+    <h1>Your privacy matters</h1>
+
+    <p class="onboarding-subtitle">
+        Your menstrual health information is personal.
+        FemAI is designed to keep your information private
+        and secure.
+    </p>
+
+    <!-- Trust Cards -->
+
+    <div class="trust-card">
+        <div class="trust-card-icon">🛡️</div>
+        <div>
+            <h3>Private by design</h3>
+            <p>
+                Your personal cycle information is associated
+                with your account.
+            </p>
+        </div>
+    </div>
+
+    <div class="trust-card">
+        <div class="trust-card-icon">🔒</div>
+        <div>
+            <h3>Secure information</h3>
+            <p>
+                Your account password is securely protected
+                using password hashing.
+            </p>
+        </div>
+    </div>
+
+    <div class="trust-card">
+        <div class="trust-card-icon">🤍</div>
+        <div>
+            <h3>Your control</h3>
+            <p>
+                You can manage your profile, reminders,
+                privacy and security settings.
+            </p>
+        </div>
+    </div>
+
+    <!-- Information -->
+    <div class="trust-note">
+        <span>ⓘ</span>
+        <p>
+            FemAI provides cycle tracking and informational
+            insights. It is not a replacement for professional
+            medical advice.
+        </p>
+    </div>
+
+    <!-- Continue -->
+    <a href="{{ url_for('about_you') }}" class="onboarding-button">
+        Continue
+        <span>→</span>
+    </a>
+
+</div>
+
+</body>
+</html>

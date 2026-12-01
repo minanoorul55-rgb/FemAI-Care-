@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI - Your Baseline</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="onboarding-container">
+
+    <!-- Progress -->
+    <div class="progress-header">
+        <span>FemAI</span>
+        <span>3 of 7</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill progress-3"></div>
+    </div>
+
+    <!-- Icon -->
+    <div class="trust-icon">📊</div>
+
+    <h1>Your baseline</h1>
+
+    <p class="onboarding-subtitle">
+        Tell FemAI about your typical cycle so we can
+        understand your personal pattern.
+    </p>
+
+    <form method="POST" action="{{ url_for('baseline') }}">
+
+        <!-- Typical Cycle Length -->
+        <div class="input-section">
+
+            <label for="cycle_length">
+                Typical cycle length
+            </label>
+
+            <p class="field-help">
+                How many days does your cycle usually last?
+            </p>
+
+            <div class="number-input">
+                <input
+                    type="text"
+                    id="cycle_length"
+                    value="Calculated from cycle history"
+                    readonly
+                >
+                <span>days</span>
+            </div>
+
+            <p class="field-help">
+                FemAI will calculate this automatically
+                from your cycle history.
+            </p>
+
+        </div>
+
+        <!-- Bleeding Duration -->
+        <div class="input-section">
+
+            <label for="bleeding_duration">
+                Bleeding duration
+            </label>
+
+            <p class="field-help">
+                How many days does your period usually last?
+            </p>
+
+            <div class="number-input">
+                <input
+                    type="number"
+                    id="bleeding_duration"
+                    name="bleeding_duration"
+                    value="5"
+                    min="1"
+                    max="10"
+                    required
+                >
+                <span>days</span>
+            </div>
+
+        </div>
+
+        <!-- Information Note -->
+        <div class="trust-note">
+            <span>💡</span>
+            <p>
+                You can update these values later from
+                Settings whenever your cycle pattern changes.
+            </p>
+        </div>
+
+        <!-- Continue -->
+        <button type="submit" class="onboarding-button">
+            Continue
+            <span>→</span>
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

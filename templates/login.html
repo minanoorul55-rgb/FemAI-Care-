@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - FemAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <img src="{{ url_for('static', filename='femai-logo.png') }}"
+         alt="FemAI Logo"
+         class="login-logo">
+
+    <h1>Welcome Back!</h1>
+
+    <p class="login-subtitle">
+        Login to continue<br>
+        your FemAI journey
+    </p>
+
+    {% if message %}
+    <div class="alert-box">
+        <span class="alert-icon">⚠️</span>
+        <span>{{ message }}</span>
+    </div>
+    {% endif %}
+
+    <!-- Hidden fields to discourage browser autofill -->
+    <input type="text"
+           name="fake-email"
+           autocomplete="username"
+           style="display:none">
+
+    <input type="password"
+           name="fake-password"
+           autocomplete="new-password"
+           style="display:none">
+
+    <form method="POST"
+          action="{{ url_for('login') }}"
+          autocomplete="off">
+
+        <label>Email Address</label>
+
+        <input type="email"
+               id="login-email"
+               name="email"
+               placeholder="Enter your email"
+               autocomplete="off"
+               readonly
+               onfocus="this.removeAttribute('readonly')"
+               required>
+
+        <label>Password</label>
+
+        <input type="password"
+               id="login-password"
+               name="password"
+               placeholder="Enter your password"
+               autocomplete="new-password"
+               readonly
+               onfocus="this.removeAttribute('readonly')"
+               required>
+
+        <div class="forgot">
+            <a href="{{ url_for('forgot_password') }}">
+                Forgot Password?
+            </a>
+        </div>
+        <button type="submit" class="login-button">
+            Login
+        </button>
+
+    </form>
+
+    <p class="signup-text">
+        Don't have an account?
+        <a href="{{ url_for('register') }}">Sign Up</a>
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI - Cycle Tracker</title>
+
+    {% set palettes = {
+        'Purple': {
+            'bg': '#F8F6FF',
+            'primary': '#8055D9',
+            'hover': '#51358F',
+            'card': '#F0EAFF',
+            'border': '#EEEAF5'
+        },
+        'Rose': {
+            'bg': '#FFF7FA',
+            'primary': '#D96C9B',
+            'hover': '#963E68',
+            'card': '#FFEAF2',
+            'border': '#F2C6D8'
+        },
+        'Peach': {
+            'bg': '#FFF8F3',
+            'primary': '#E58C63',
+            'hover': '#A95535',
+            'card': '#FFF0E5',
+            'border': '#F2D0BC'
+        },
+        'Blue': {
+            'bg': '#F4F8FF',
+            'primary': '#5689D8',
+            'hover': '#315C9B',
+            'card': '#EAF2FF',
+            'border': '#BFDBFE'
+        }
+    } %}
+
+    {% set colors = palettes.get(theme, palettes['Purple']) %}
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: {{ colors.bg }};
+            color: #302744;
+            transition: background 0.3s ease;
+        }
+
+        .page {
+            max-width: 500px;
+            margin: auto;
+            padding: 25px 20px 40px;
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .back {
+            text-decoration: none;
+            color: {{ colors.primary }};
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: {{ colors.hover }};
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            color: {{ colors.primary }};
+        }
+
+        /* Introduction */
+
+        .intro h2 {
+            margin-bottom: 8px;
+            font-size: 22px;
+            color: #302744;
+        }
+
+        .intro p {
+            margin-top: 0;
+            color: #6B6475;
+            line-height: 1.5;
+        }
+
+        /* Form Card */
+
+        .form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 22px;
+            margin-top: 25px;
+            box-shadow: 0 8px 30px rgba(70, 45, 110, 0.06);
+            border: 1px solid {{ colors.border }};
+        }
+
+        .field {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #302744;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid {{ colors.border }};
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+            color: #302744;
+            transition: border 0.3s ease;
+        }
+
+        input:focus {
+            border-color: {{ colors.primary }};
+            box-shadow: 0 0 0 3px {{ colors.card }};
+        }
+
+        input[readonly] {
+            background: {{ colors.bg }};
+            cursor: not-allowed;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #8A8395;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        /* Submit Button */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 14px;
+            background: {{ colors.primary }};
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        button:hover {
+            background: {{ colors.hover }};
+            transform: translateY(-2px);
+        }
+
+        /* Information Card */
+
+        .info-card {
+            background: {{ colors.card }};
+            border: 1px solid {{ colors.border }};
+            padding: 16px;
+            border-radius: 16px;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #514568;
+        }
+
+        .info-card strong {
+            color: {{ colors.hover }};
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 480px) {
+            .page {
+                padding: 20px 15px 30px;
+            }
+
+            .header h1 {
+                font-size: 21px;
+            }
+
+            .intro h2 {
+                font-size: 20px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- Header -->
+
+    <div class="header">
+        <a href="{{ url_for('dashboard') }}" class="back">←</a>
+        <h1>🌸 Cycle Tracker</h1>
+    </div>
+
+    <!-- Introduction -->
+
+    <div class="intro">
+        <h2>Track your cycle 💜</h2>
+
+        <p>
+            Keep your cycle information updated for
+            better personalized insights.
+        </p>
+    </div>
+
+    <!-- Cycle Form -->
+
+    <div class="form-card">
+
+        <form method="POST" action="{{ url_for('cycle') }}">
+
+            <!-- Last Period Date -->
+
+            <div class="field">
+
+                <label for="last_period_date">
+                    🩸 Last Period Date
+                </label>
+
+                <input
+                    type="date"
+                    id="last_period_date"
+                    name="last_period_date"
+                    required
+                >
+
+                <div class="hint">
+                    Select the first day of your last period.
+                </div>
+
+            </div>
+
+            <!-- Average Cycle Length -->
+
+            <div class="field">
+
+                <label for="cycle_length">
+                    📅 Average Cycle Length
+                </label>
+
+                <input
+                    type="text"
+                    id="cycle_length"
+                    value="{{ average_cycle_length if average_cycle_length else 'Not calculated yet' }}"
+                    readonly
+                >
+
+                <div class="hint">
+                    FemAI calculates this from your previous cycle history.
+                </div>
+
+            </div>
+
+            <!-- Period Length -->
+
+            <div class="field">
+
+                <label for="period_length">
+                    🌷 Period Length
+                </label>
+
+                <input
+                    type="number"
+                    id="period_length"
+                    name="period_length"
+                    value="5"
+                    min="1"
+                    max="10"
+                    required
+                >
+
+                <div class="hint">
+                    Enter how many days your period usually lasts.
+                </div>
+
+            </div>
+
+            <!-- Submit -->
+
+            <button type="submit">
+                Save My Cycle 💜
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- FemAI Insight -->
+
+    <div class="info-card">
+
+        💡 <strong>FemAI Insight</strong>
+
+        <br>
+
+        Your cycle information will be used to estimate
+        your next period and provide personalized insights.
+
+    </div>
+
+</div>
+
+</body>
+</html>

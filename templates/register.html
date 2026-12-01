@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account - FemAI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<script>
+function checkPasswordStrength() {
+
+    const password = document.getElementById("password").value;
+    const fill = document.getElementById("strength-fill");
+    const text = document.getElementById("strength-text");
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    const levels = [
+        { width: "0%", color: "transparent", label: "Password strength" },
+        { width: "25%", color: "#ef4444", label: "Weak" },
+        { width: "50%", color: "#f97316", label: "Fair" },
+        { width: "75%", color: "#eab308", label: "Good" },
+        { width: "100%", color: "#16a34a", label: "Strong" }
+    ];
+
+    const level = levels[score];
+
+    fill.style.setProperty("width", level.width, "important");
+    fill.style.backgroundColor = level.color;
+    text.textContent = level.label;
+}
+</script>
+<div class="register-container">
+
+    <img src="{{ url_for('static', filename='femai-logo.png') }}"
+         alt="FemAI Logo"
+         class="register-logo">
+
+    <h1>Create Your Account</h1>
+
+    <p class="register-subtitle">
+        Join FemAI and start your wellness journey
+    </p>
+    {% if error %}
+    <p class="error-message">{{ error }}</p>
+    {% endif %}
+    <form method="POST" action="{{ url_for('register') }}">
+
+
+        <label>Full Name</label>
+
+        <input type="text"
+       name="name"
+       placeholder="Enter your full name"
+       value="{{ request.form.get('name', '') }}">
+
+       <input type="email"
+       name="email"
+       placeholder="Enter your email"
+       value="{{ request.form.get('email', '') }}">
+        <label>Password</label>
+        <input type="password"
+       name="password"
+       id="password"
+       placeholder="Create your password"
+       oninput="checkPasswordStrength()">
+       <div class="password-strength">
+       <div class="strength-bar">
+           <div id="strength-fill"></div>
+       </div>
+        <p id="strength-text">Password strength</p>
+       </div>
+
+        <label>Confirm Password</label>
+
+        <input type="password"
+       name="confirm_password"
+       placeholder="Confirm your password">
+        <button type="submit" class="register-button">
+            Create Account
+        </button>
+    </form>
+    <p class="register-login">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+
+</div>
+
+</body>
+
+</html>

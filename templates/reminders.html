@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI - Smart Reminders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            {% if theme == "Rose" %}
+            --bg: #FFF7FA;
+            --primary: #D96C9B;
+            --dark: #963E68;
+            --soft: #FFEAF2;
+            --border: #F5DCE7;
+            {% elif theme == "Peach" %}
+            --bg: #FFF8F3;
+            --primary: #E58C63;
+            --dark: #A95535;
+            --soft: #FFF0E5;
+            --border: #F3DFD2;
+            {% elif theme == "Blue" %}
+            --bg: #F4F8FF;
+            --primary: #5689D8;
+            --dark: #315C9B;
+            --soft: #EAF2FF;
+            --border: #DCE8FA;
+            {% else %}
+            --bg: #F8F6FF;
+            --primary: #8055D9;
+            --dark: #51358F;
+            --soft: #F0EAFF;
+            --border: #E5DCF7;
+            {% endif %}
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #393047;
+        }
+
+        .onboarding-container {
+            width: min(540px, 92%);
+            margin: 40px auto;
+            padding: 32px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: 0 10px 35px rgba(60, 40, 80, 0.07);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            height: 7px;
+            background: var(--soft);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 71.4%;
+            background: var(--primary);
+            border-radius: 20px;
+        }
+
+        .trust-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px auto 18px;
+            background: var(--soft);
+            border-radius: 20px;
+            font-size: 30px;
+        }
+
+        h1 {
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .onboarding-subtitle {
+            color: #81758D;
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        .reminder-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px;
+            margin-bottom: 14px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+        }
+
+        .reminder-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--soft);
+            border-radius: 13px;
+            font-size: 22px;
+        }
+
+        .reminder-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .reminder-content h3 {
+            color: var(--dark);
+            font-size: 15px;
+            margin: 0 0 5px;
+        }
+
+        .reminder-content p {
+            color: #8B8095;
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Toggle switch */
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #D8D2DF;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .slider::before {
+            content: "";
+            position: absolute;
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .switch input:checked + .slider {
+            background: var(--primary);
+        }
+
+        .switch input:checked + .slider::before {
+            transform: translateX(20px);
+        }
+
+        .switch input:focus-visible + .slider {
+            outline: 3px solid var(--border);
+            outline-offset: 3px;
+        }
+
+        .trust-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: var(--soft);
+            padding: 15px;
+            border-radius: 13px;
+            margin: 23px 0;
+        }
+
+        .trust-note span {
+            font-size: 20px;
+        }
+
+        .trust-note p {
+            color: var(--dark);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .onboarding-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 13px;
+            background: var(--primary);
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .onboarding-button:hover {
+            background: var(--dark);
+        }
+
+        .onboarding-button span {
+            margin-left: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .onboarding-container {
+                padding: 23px 18px;
+                margin: 20px auto;
+            }
+
+            .reminder-card {
+                padding: 13px;
+                gap: 9px;
+            }
+        }
+    </style>
+</head>
+
+<script>
+    const VAPID_PUBLIC_KEY = "BCly39LqfbalyKg1Ly8v_YXIDaMcDZ5DpjbBe5cFYCjt4txYaVTL6odl9XpttJvLn-VccrAOd3CxVaFs-a8I3v8";
+    function urlBase64ToUint8Array(base64String) {
+        const padding = "=".repeat((4 - base64String.length % 4) % 4);
+
+        const base64 = (base64String + padding)
+            .replace(/-/g, "+")
+            .replace(/_/g, "/");
+
+        const rawData = window.atob(base64);
+
+        return Uint8Array.from(rawData, char => char.charCodeAt(0));
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+    const permissionStatus = document.getElementById("permissionStatus");
+    const enableButton = document.getElementById("enableNotifications");
+    const testButton = document.getElementById("testNotification");
+    const message = document.getElementById("notificationMessage");
+
+    if (!permissionStatus || !enableButton || !testButton || !message) {
+        console.error("FemAI notification elements not found.");
+        return;
+    }
+
+    function updateStatus() {
+        if (!("Notification" in window)) {
+            permissionStatus.textContent = "Browser notifications are not supported.";
+            enableButton.disabled = true;
+            testButton.disabled = true;
+            return;
+        }
+
+        if (Notification.permission === "granted") {
+            permissionStatus.textContent = "Notifications are enabled ✓";
+        } else if (Notification.permission === "denied") {
+            permissionStatus.textContent = "Notifications are blocked in browser settings.";
+        } else {
+            permissionStatus.textContent = "Notifications are not enabled yet.";
+        }
+    }
+
+
+    enableButton.addEventListener("click", async function () {
+
+        try {
+            if (!("serviceWorker" in navigator) ||
+                !("PushManager" in window)) {
+                message.textContent =
+                    "Push notifications are not supported by this browser.";
+                return;
+            }
+
+            message.textContent = "Registering FemAI notification service...";
+
+            // Register service worker
+                const registration = await navigator.serviceWorker.register(
+        "/static/service-worker.js"
+         );
+
+        console.log("Service Worker:", registration.active?.state);
+
+            // Request browser permission
+            const permission = await Notification.requestPermission();
+
+            if (permission !== "granted") {
+                message.textContent =
+                    "Please allow notifications to continue.";
+                updateStatus();
+                return;
+            }
+
+            // Create push subscription
+            let subscription = await registration.pushManager.getSubscription();
+
+            if (!subscription) {
+                subscription = await registration.pushManager.subscribe({
+                    userVisibleOnly: true,
+                    applicationServerKey:
+                        urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+                });
+            }
+
+            // Save subscription in Flask and MySQL
+            const response = await fetch("/save-push-subscription", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(subscription)
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || "Subscription could not be saved.");
+            }
+
+            message.textContent =
+                "FemAI push notifications enabled successfully!";
+
+            updateStatus();
+
+        } catch (error) {
+            console.error("FemAI Push Error:", error);
+            message.textContent = "Error: " + error.message;
+        }
+});
+
+
+
+testButton.addEventListener("click", async function () {
+    try {
+        message.textContent = "Sending FemAI notification...";
+
+        const response = await fetch("/test-push", {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            }
+        });
+
+        const responseText = await response.text();
+
+        console.log("HTTP Status:", response.status);
+        console.log("Backend Response:", responseText);
+
+        let result;
+
+        try {
+            result = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                "Server returned HTML instead of JSON. Check Flask terminal."
+            );
+        }
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Notification failed.");
+        }
+
+        message.textContent = result.message;
+
+    } catch (error) {
+        console.error("FemAI Push Error:", error);
+        message.textContent = "Error: " + error.message;
+    }
+});
+
+
+    updateStatus();
+});
+</script>
+
+
+
+<body>
+
+<div class="onboarding-container">
+
+    <div class="progress-header">
+        <span>FemAI</span>
+        <span>5 of 7</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <div class="trust-icon">🔔</div>
+
+    <h1>Smart reminders</h1>
+
+    <p class="onboarding-subtitle">
+        FemAI can gently remind you about your upcoming
+        period and daily cycle tracking.
+    </p>
+
+    <div class="notification-permission-card">
+        <div class="permission-heading">
+            <span>🔔</span>
+            <div>
+                <h3>Browser notifications</h3>
+                <p id="permissionStatus">
+                    Checking notification permission...
+                </p>
+            </div>
+        </div>
+
+        <button type="button"
+                id="enableNotifications"
+                class="onboarding-button">
+            Enable Notifications
+        </button>
+
+        <button type="button"
+                id="testNotification"
+                class="test-notification-button">
+            Send Test Notification
+        </button>
+
+        <p id="notificationMessage" role="status"></p>
+    </div>
+
+    <form method="POST" action="{{ url_for('reminders') }}">
+
+        <div class="reminder-card">
+            <div class="reminder-icon">🩸</div>
+
+            <div class="reminder-content">
+                <h3>Period reminder</h3>
+                <p>Get notified before your predicted period.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox"
+                       name="period_reminder"
+                       value="1"
+                       {% if settings and settings.notifications %}checked{% endif %}>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="reminder-card">
+            <div class="reminder-icon">📝</div>
+
+            <div class="reminder-content">
+                <h3>Daily tracking</h3>
+                <p>Get a gentle reminder to log your symptoms and mood.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox"
+                       name="daily_tracking"
+                       value="1"
+                       {% if settings and settings.daily_tracking %}checked{% endif %}>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="reminder-card">
+            <div class="reminder-icon">💧</div>
+
+            <div class="reminder-content">
+                <h3>Wellness reminder</h3>
+                <p>Receive reminders for hydration and self-care.</p>
+            </div>
+
+            <label class="switch">
+                <input type="checkbox"
+                       name="wellness_reminder"
+                       value="1"
+                       {% if settings and settings.wellness_reminder %}checked{% endif %}>
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="trust-note">
+            <span>🔔</span>
+            <p>
+                You can change your notification preferences anytime
+                from Settings.
+            </p>
+        </div>
+
+        <button type="submit" class="onboarding-button">
+            Continue <span>→</span>
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>

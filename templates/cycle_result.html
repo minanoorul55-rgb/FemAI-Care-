@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FemAI - Cycle Prediction</title>
+
+    <style>
+        :root {
+            {% if theme == "Rose" %}
+            --bg: #FFF7FA;
+            --primary: #D96C9B;
+            --dark: #963E68;
+            --soft: #FFEAF2;
+            --border: #F5DCE7;
+
+            {% elif theme == "Peach" %}
+            --bg: #FFF8F3;
+            --primary: #E58C63;
+            --dark: #A95535;
+            --soft: #FFF0E5;
+            --border: #F3DFD2;
+
+            {% elif theme == "Blue" %}
+            --bg: #F4F8FF;
+            --primary: #5689D8;
+            --dark: #315C9B;
+            --soft: #EAF2FF;
+            --border: #DCE8FA;
+
+            {% else %}
+            --bg: #F8F6FF;
+            --primary: #8055D9;
+            --dark: #51358F;
+            --soft: #F0EAFF;
+            --border: #E5DCF7;
+            {% endif %}
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--bg);
+            margin: 0;
+            padding: 40px 20px;
+            text-align: center;
+            color: #2d2340;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: var(--dark);
+        }
+
+        .prediction {
+            background: var(--soft);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .prediction p {
+            margin-bottom: 12px;
+        }
+
+        .prediction h2 {
+            margin: 5px 0;
+            color: var(--primary);
+        }
+
+        .info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+            padding: 15px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .info strong {
+            color: var(--dark);
+            text-align: right;
+        }
+
+        .insight-card {
+            background: var(--soft);
+            border-left: 5px solid var(--primary);
+            border-radius: 15px;
+            padding: 18px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .insight-card h3 {
+            margin: 0 0 8px;
+            color: var(--primary);
+        }
+
+        .insight-card p {
+            margin: 0;
+            line-height: 1.6;
+            color: #4a4255;
+        }
+
+        .prediction-note {
+            margin-top: 20px;
+            line-height: 1.5;
+            font-size: 14px;
+            color: #746b7e;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: 0.2s;
+            font-size: 14px;
+        }
+
+        .button:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .info {
+                padding: 13px;
+            }
+        }
+    </style>
+</head>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+{% if assessment and assessment.cycle_intervals %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const canvas = document.getElementById('cycleChart');
+
+    if (!canvas || typeof Chart === 'undefined') {
+        console.error("Chart.js or chart canvas not found.");
+        return;
+    }
+
+    const cycleData = {{ assessment.cycle_intervals | tojson if assessment is defined and assessment else [] }};
+
+    if (cycleData.length === 0) return;
+
+    new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: cycleData.map(item => 'Cycle ' + item.number),
+            datasets: [{
+                label: 'Cycle Length (Days)',
+                data: cycleData.map(item => item.days),
+                backgroundColor: cycleData.map(item =>
+                    item.days < 21 || item.days > 35
+                        ? '#e85d9e'
+                        : '#9475df'
+                ),
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Cycle Length (Days)'
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+
+
+{% endif %}
+<body>
+
+<div class="container">
+
+    <h1>🌸 FemAI</h1>
+
+    <div class="card">
+
+        <h2>Your Cycle Prediction</h2>
+
+        <div class="prediction">
+            <p>🩸 Next Period</p>
+
+            <h2>
+                {{ next_period.strftime('%d %B %Y') }}
+            </h2>
+        </div>
+
+        <div class="info">
+            <span>📅 Cycle Length</span>
+            <strong>{{ cycle_length }} days</strong>
+        </div>
+
+        <div class="info">
+            <span>🌷 Period Length</span>
+            <strong>{{ period_length }} days</strong>
+        </div>
+
+        <div class="info">
+            <span>🌱 Current Phase</span>
+            <strong>{{ phase }}</strong>
+        </div>
+
+        <div class="info">
+            <span>📅 Cycle Day</span>
+            <strong>Day {{ cycle_day }}</strong>
+        </div>
+
+        <div class="insight-card">
+            <h3>🤖 FemAI Insight</h3>
+            <p>{{ insight }}</p>
+        </div>
+
+        <p class="prediction-note">
+            💡 Prediction is an estimate based on the information provided
+            and may vary from cycle to cycle.
+        </p>
+
+<div class="health-assessment">
+    <h2>💜 Menstrual Health Assessment</h2>
+    <p>Select any symptoms you have experienced recently:</p>
+
+    <form method="POST"
+          action="{{ url_for('cycle_health_assessment') }}">
+
+        <label>
+            <input type="checkbox" name="symptoms" value="acne">
+            Acne
+        </label><br>
+
+        <label>
+            <input type="checkbox" name="symptoms" value="excess_hair">
+            Excess facial or body hair
+        </label><br>
+
+        <label>
+            <input type="checkbox" name="symptoms" value="fatigue">
+            Frequent fatigue
+        </label><br>
+
+        <label>
+            <input type="checkbox" name="symptoms" value="weight_change">
+            Unexplained weight changes
+        </label><br>
+
+        <label>
+            <input type="checkbox" name="symptoms" value="heavy_bleeding">
+            Heavy menstrual bleeding
+        </label><br>
+
+        <label>
+            <input type="checkbox" name="symptoms" value="long_bleeding">
+            Bleeding for more than 7 days
+        </label><br>
+
+        <label>
+            <input type="checkbox" name="symptoms" value="severe_pain">
+            Severe menstrual pain
+        </label><br><br>
+
+        <button type="submit">Check My Health Insights</button>
+    </form>
+
+{% if assessment %}
+    <div class="health-results">
+        <h2>📊 Your Health Assessment</h2>
+
+        <h3>{{ assessment.cycle_status }}</h3>
+        <p>{{ assessment.cycle_message }}</p>
+
+{% if assessment.cycle_intervals %}
+    <h3>📅 Your Cycle Interval History</h3>
+
+    <div class="interval-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cycle</th>
+                    <th>Interval</th>
+                    <th>Observation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in assessment.cycle_intervals %}
+                    <tr>
+                        <td>{{ item.number }}</td>
+                        <td>{{ item.days }} days</td>
+                        <td>
+                            {{ item.status }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+            <div class="cycle-chart-container">
+        <h3>📈 Cycle Pattern Analysis</h3>
+            <div style="position: relative; width: 100%; height: 280px;">
+        <canvas id="cycleChart"></canvas>
+</div>
+    </div>
+
+        <h3>Possible Health Associations</h3>
+        <ul>
+            {% for condition in assessment.possible_conditions %}
+                <li>{{ condition }}</li>
+            {% endfor %}
+        </ul>
+
+        <p>
+            <strong>Important:</strong>
+            These are general health-awareness suggestions, not
+            medical diagnoses. Symptoms and cycle dates alone
+            cannot confirm a disease. Consult a qualified
+            healthcare professional if irregularities or symptoms
+            persist.
+        </p>
+    </div>
+{% endif %}
+
+</div>
+
+        <a href="{{ url_for('dashboard') }}" class="button">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

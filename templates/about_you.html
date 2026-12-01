@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FemAI - About You</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="onboarding-container">
+
+    <!-- Progress -->
+    <div class="progress-header">
+        <span>FemAI</span>
+        <span>2 of 7</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill progress-2"></div>
+    </div>
+
+    <!-- Icon -->
+    <div class="trust-icon">
+        🌸
+    </div>
+
+    <!-- Heading -->
+    <h1>Tell us about you</h1>
+
+    <p class="onboarding-subtitle">
+        A little information helps FemAI personalize
+        your cycle tracking experience.
+    </p>
+
+    <!-- Onboarding Form -->
+    <form method="POST" action="{{ url_for('about_you') }}">
+
+        <!-- Age -->
+        <div class="input-section">
+
+            <label for="age">Your age</label>
+
+            <input
+                type="number"
+                id="age"
+                name="age"
+                placeholder="Enter your age"
+                min="13"
+                max="60"
+                value="{{ profile.age if profile and profile.age is not none else '' }}"
+                required
+            >
+
+        </div>
+
+        <!-- Primary Goal -->
+        <div class="input-section">
+
+            <label>What is your primary goal?</label>
+
+            <div class="goal-options">
+
+                <label class="goal-card">
+                    <input
+                        type="radio"
+                        name="goal"
+                        value="Track my period"
+                        {% if profile and profile.primary_goal == 'Track my period' %}checked{% endif %}
+                        required
+                    >
+                    <span class="goal-icon">🩸</span>
+                    <span>
+                        <strong>Track my period</strong>
+                        <small>Keep track of my cycle</small>
+                    </span>
+                </label>
+
+                <label class="goal-card">
+                    <input
+                        type="radio"
+                        name="goal"
+                        value="Understand my cycle"
+                        {% if profile and profile.primary_goal == 'Understand my cycle' %}checked{% endif %}
+                    >
+                    <span class="goal-icon">🌙</span>
+                    <span>
+                        <strong>Understand my cycle</strong>
+                        <small>Learn about my cycle patterns</small>
+                    </span>
+                </label>
+
+                <label class="goal-card">
+                    <input
+                        type="radio"
+                        name="goal"
+                        value="Plan ahead"
+                        {% if profile and profile.primary_goal == 'Plan ahead' %}checked{% endif %}
+                    >
+                    <span class="goal-icon">📅</span>
+                    <span>
+                        <strong>Plan ahead</strong>
+                        <small>Know when my period may arrive</small>
+                    </span>
+                </label>
+
+                <label class="goal-card">
+                    <input
+                        type="radio"
+                        name="goal"
+                        value="Monitor my cycle"
+                        {% if profile and profile.primary_goal == 'Monitor my cycle' %}checked{% endif %}
+                    >
+                    <span class="goal-icon">📊</span>
+                    <span>
+                        <strong>Monitor my cycle</strong>
+                        <small>Understand changes over time</small>
+                    </span>
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Continue -->
+        <button type="submit" class="onboarding-button">
+            Continue
+            <span>→</span>
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

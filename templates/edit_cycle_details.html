@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI | Edit Cycle Details</title>
+
+    {% set palettes = {
+        'Purple': {
+            'bg': '#F8F6FF',
+            'primary': '#8055D9',
+            'dark': '#51358F',
+            'soft': '#F0EAFF',
+            'border': '#EEEAF5',
+            'hover': '#6844BA'
+        },
+        'Rose': {
+            'bg': '#FFF7FA',
+            'primary': '#D96C9B',
+            'dark': '#963E68',
+            'soft': '#FFEAF2',
+            'border': '#F2C6D8',
+            'hover': '#C15383'
+        },
+        'Peach': {
+            'bg': '#FFF8F3',
+            'primary': '#E58C63',
+            'dark': '#A95535',
+            'soft': '#FFF0E5',
+            'border': '#F2D0BC',
+            'hover': '#CF754F'
+        },
+        'Blue': {
+            'bg': '#F4F8FF',
+            'primary': '#5689D8',
+            'dark': '#315C9B',
+            'soft': '#EAF2FF',
+            'border': '#BFDBFE',
+            'hover': '#4274BF'
+        }
+    } %}
+
+    {% set colors = palettes.get(theme, palettes['Purple']) %}
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 25px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: {{ colors.bg }};
+            font-family: Arial, sans-serif;
+            color: #302744;
+            transition: background 0.3s ease;
+        }
+
+        /* Main Card */
+
+        .cycle-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            background: white;
+            border-radius: 24px;
+            border: 1px solid {{ colors.border }};
+            box-shadow: 0 10px 35px rgba(70,45,110,0.08);
+        }
+
+        /* Icon */
+
+        .icon {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            display: grid;
+            place-items: center;
+            border-radius: 22px;
+            background: {{ colors.soft }};
+            font-size: 38px;
+        }
+
+        /* Heading */
+
+        h1 {
+            text-align: center;
+            color: {{ colors.dark }};
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8A8397;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        /* Form */
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid {{ colors.border }};
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            color: #302744;
+            background: white;
+            transition: border 0.3s ease;
+        }
+
+        input:focus {
+            border-color: {{ colors.primary }};
+            box-shadow: 0 0 0 3px {{ colors.soft }};
+        }
+
+        .hint {
+            margin-top: 7px;
+            color: #8A8397;
+            font-size: 12px;
+        }
+
+        /* Save Button */
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 28px;
+            border: none;
+            border-radius: 13px;
+            background: {{ colors.primary }};
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease,
+                        transform 0.2s ease;
+        }
+
+        button:hover {
+            background: {{ colors.hover }};
+            transform: translateY(-2px);
+        }
+
+        /* Messages */
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 13px;
+            background: #FFF0F0;
+            color: #D43D65;
+        }
+
+        .success {
+            background: #EAF9EF;
+            color: #267A45;
+        }
+
+        /* Back Link */
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            text-align: center;
+            color: {{ colors.primary }};
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: {{ colors.dark }};
+        }
+
+        /* Mobile Responsive */
+
+        @media(max-width: 480px) {
+            .cycle-card {
+                padding: 25px 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="cycle-card">
+
+    <!-- Icon -->
+
+    <div class="icon">🌸</div>
+
+    <h1>Edit Cycle Details</h1>
+
+    <p class="subtitle">
+        Update your menstrual cycle information
+        to keep your FemAI predictions up to date.
+    </p>
+
+    <!-- Error Message -->
+
+    {% if error %}
+        <div class="message">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- Success Message -->
+
+    {% if request.args.get('updated') == '1' %}
+        <div class="message success">
+            Cycle details updated successfully!
+        </div>
+    {% endif %}
+
+    <!-- Cycle Details Form -->
+
+    <form method="POST" action="{{ url_for('edit_cycle_details') }}">
+
+        <label>Typical Cycle Length (Days)</label>
+
+        <input
+            type="number"
+            name="cycle_length"
+            min="15"
+            max="60"
+            value="{{ cycle_profile.typical_cycle_length if cycle_profile else 28 }}"
+            required
+        >
+
+        <p class="hint">
+            Enter a value between 15 and 60 days.
+        </p>
+
+        <label>Period Duration (Days)</label>
+
+        <input
+            type="number"
+            name="bleeding_duration"
+            min="1"
+            max="10"
+            value="{{ cycle_profile.bleeding_duration if cycle_profile else 5 }}"
+            required
+        >
+
+        <p class="hint">
+            Enter a value between 1 and 10 days.
+        </p>
+
+        <button type="submit">
+            Save Cycle Details →
+        </button>
+
+    </form>
+
+    <!-- Back to Dashboard -->
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

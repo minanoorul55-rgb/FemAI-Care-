@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI Health Assistant</title>
+
+    <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    /* Default Purple theme */
+    :root {
+        --bg: #F8F6FF;
+        --primary: #8055D9;
+        --dark: #51358F;
+        --soft: #F0EAFF;
+        --text: #45345f;
+        --border: #d8c9ef;
+    }
+
+    /* Rose theme */
+    body[data-theme="rose"] {
+        --bg: #FFF7FA;
+        --primary: #D96C9B;
+        --dark: #963E68;
+        --soft: #FFEAF2;
+        --text: #63394e;
+        --border: #f0c5d8;
+    }
+
+    /* Peach theme */
+    body[data-theme="peach"] {
+        --bg: #FFF8F3;
+        --primary: #E58C63;
+        --dark: #A95535;
+        --soft: #FFF0E5;
+        --text: #694332;
+        --border: #f1cbb7;
+    }
+
+    /* Blue theme */
+    body[data-theme="blue"] {
+        --bg: #F4F8FF;
+        --primary: #5689D8;
+        --dark: #315C9B;
+        --soft: #EAF2FF;
+        --text: #354968;
+        --border: #c6d8f2;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+    }
+
+    .container {
+        max-width: 750px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .chat-card {
+        background: white;
+        border-radius: 18px;
+        box-shadow: 0 5px 25px rgba(90, 60, 130, 0.12);
+        overflow: hidden;
+    }
+
+    .header {
+        background: var(--primary);
+        color: white;
+        padding: 22px;
+        text-align: center;
+    }
+
+    .header h2 {
+        margin: 0 0 7px;
+    }
+
+    .header p {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    #chat-box {
+        height: 400px;
+        overflow-y: auto;
+        padding: 20px;
+    }
+
+    .message {
+        padding: 12px 15px;
+        margin: 12px 0;
+        border-radius: 14px;
+        max-width: 85%;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .bot {
+        background: var(--soft);
+        color: var(--text);
+        margin-right: auto;
+    }
+
+    .user {
+        background: var(--primary);
+        color: white;
+        margin-left: auto;
+    }
+
+    .input-area {
+        display: flex;
+        gap: 10px;
+        padding: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        outline: none;
+    }
+
+    button {
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 20px;
+        cursor: pointer;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+
+    .disclaimer {
+        text-align: center;
+        color: #888;
+        font-size: 12px;
+        padding: 12px;
+    }
+    </style>
+</head>
+
+<body data-theme="{{ selected_theme|lower }}"><div class="container">
+    <p style="text-align:center;">
+    Selected theme: {{ selected_theme }}
+</p>
+    <div class="chat-card">
+
+        <div class="header">
+            <h2>💜 FemAI Assistant</h2>
+            <p>Your AI-powered menstrual health companion</p>
+        </div>
+
+        <div id="chat-box" aria-live="polite">
+            <div class="message bot">
+                Hi! 💜 Welcome to FemAI.
+
+                Ask me anything about periods,
+                menstrual health, cycle phases
+                and general wellness!
+            </div>
+        </div>
+
+        <form class="input-area" id="chat-form">
+            <input
+                type="text"
+                id="message"
+                placeholder="Ask your health question..."
+                maxlength="1000"
+                required
+            >
+            <button type="submit" id="send-btn">Send</button>
+        </form>
+
+        <div class="disclaimer">
+            FemAI provides health education, not medical diagnosis.
+            Consult a healthcare professional for medical concerns.
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("message");
+    const chatBox = document.getElementById("chat-box");
+    const sendBtn = document.getElementById("send-btn");
+    // Load previous chat history
+async function loadChatHistory() {
+    try {
+        const response = await fetch(
+            "{{ url_for('chatbot_history') }}"
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load chat history");
+        }
+
+        const data = await response.json();
+
+        if (data.history && data.history.length > 0) {
+            chatBox.innerHTML = "";
+
+            data.history.forEach(item => {
+                addMessage(item.message, "user");
+                addMessage(item.response, "bot");
+            });
+        }
+
+    } catch (error) {
+        console.error("Chat history error:", error);
+    }
+}
+
+// Load history when chatbot opens
+loadChatHistory();
+    function addMessage(message, sender) {
+        const div = document.createElement("div");
+        div.className = "message " + sender;
+        div.textContent = message;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return div;
+    }
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const message = input.value.trim();
+        if (!message || sendBtn.disabled) return;
+
+        addMessage(message, "user");
+        input.value = "";
+        sendBtn.disabled = true;
+
+        const loading = addMessage("FemAI is thinking...", "bot");
+
+        try {
+            const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 60000);
+
+    const response = await fetch(
+        "{{ url_for('chatbot_message') }}",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: message }),
+            signal: controller.signal
+        }
+    );
+
+    clearTimeout(timeout);
+
+            const data = await response.json();
+            loading.textContent = data.reply || data.error ||
+                "Unable to get a response.";
+
+        } catch (error) {
+    if (error.name === "AbortError") {
+        loading.textContent =
+            "FemAI is taking too long. Please try again. 💜";
+    } else {
+        loading.textContent =
+            "Connection error. Please try again.";
+    }
+}
+
+        sendBtn.disabled = false;
+        input.focus();
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+</script>
+</body>
+</html>

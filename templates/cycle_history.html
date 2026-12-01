@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI - Cycle History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            --bg: #F8F6FF;
+            --primary: #8055D9;
+            --dark: #51358F;
+            --soft: #F0EAFF;
+            --border: #E5DCF7;
+        }
+
+        {% if theme == "Rose" %}
+        :root {
+            --bg: #FFF7FA;
+            --primary: #D96C9B;
+            --dark: #963E68;
+            --soft: #FFEAF2;
+            --border: #F5DCE7;
+        }
+        {% elif theme == "Peach" %}
+        :root {
+            --bg: #FFF8F3;
+            --primary: #E58C63;
+            --dark: #A95535;
+            --soft: #FFF0E5;
+            --border: #F3DFD2;
+        }
+        {% elif theme == "Blue" %}
+        :root {
+            --bg: #F4F8FF;
+            --primary: #5689D8;
+            --dark: #315C9B;
+            --soft: #EAF2FF;
+            --border: #DCE8FA;
+        }
+        {% endif %}
+
+        body {
+            background: var(--bg);
+            transition: background 0.3s ease;
+        }
+
+        .onboarding-container {
+            max-width: 540px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 35px rgba(50, 30, 80, 0.08);
+        }
+
+        .progress-fill {
+            background: var(--primary);
+        }
+
+        .trust-icon {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            margin: 25px auto 18px;
+            border-radius: 20px;
+            background: var(--soft);
+            font-size: 30px;
+        }
+
+        h1 {
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .onboarding-subtitle {
+            text-align: center;
+            color: #777;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .history-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            transition: 0.2s ease;
+        }
+
+        .history-card:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--soft);
+        }
+
+        .history-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .history-title span:last-child {
+            font-size: 12px;
+            background: var(--soft);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .history-card label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .history-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: white;
+            color: #333;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .history-card input:focus {
+            border-color: var(--primary);
+        }
+
+        .trust-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            margin: 22px 0;
+            border-radius: 14px;
+            background: var(--soft);
+        }
+
+        .trust-note span {
+            font-size: 23px;
+        }
+
+        .trust-note p {
+            margin: 0;
+            color: var(--dark);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .onboarding-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .onboarding-button:hover {
+            background: var(--dark);
+        }
+
+        @media (max-width: 480px) {
+            .onboarding-container {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            .history-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="onboarding-container">
+
+    <div class="progress-header">
+        <span>FemAI</span>
+        <span>4 of 7</span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill progress-4"></div>
+    </div>
+
+    <div class="trust-icon">📅</div>
+
+    <h1>Your cycle history</h1>
+
+    <p class="onboarding-subtitle">
+        Adding your previous cycles helps FemAI understand
+        your cycle pattern and improve future predictions.
+    </p>
+
+     {% if error %}
+     <div role="alert" style="
+     background:#FFF0F0;
+     color:#B42318;
+     padding:12px;
+     border-radius:10px;
+     margin-bottom:15px;
+     text-align:center;
+     ">
+    {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('cycle_history') }}">
+
+        {% for i in range(1, 7) %}
+        <div class="history-card">
+
+            <div class="history-title">
+                <span>Cycle {{ i }}</span>
+                <span>{{ i }} / 6</span>
+            </div>
+
+            <label for="cycle_{{ i }}">Period start date</label>
+
+            <input
+                type="date"
+                id="cycle_{{ i }}"
+                name="cycle_{{ i }}"
+                value="{{ history_dates[i-1] if history_dates and history_dates|length >= i else '' }}"
+                required
+            >
+
+        </div>
+        {% endfor %}
+
+        <div class="trust-note">
+            <span>🤖</span>
+            <p>
+                FemAI can use your cycle history to identify
+                patterns and provide more personalized insights.
+            </p>
+        </div>
+
+        <button type="submit" class="onboarding-button">
+            Continue →
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    const dateInputs = Array.from(
+        document.querySelectorAll('input[type="date"]')
+    );
+
+    const today = new Date();
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    dateInputs.forEach(input => {
+        input.max = localToday;
+    });
+
+    document.querySelector("form").addEventListener("submit", function(event) {
+        const dates = dateInputs.map(input => input.value);
+
+        for (let i = 1; i < dates.length; i++) {
+            if (dates[i] <= dates[i - 1]) {
+                event.preventDefault();
+                alert("Enter cycle dates from oldest to newest. Cycle 1 should be the oldest date.");
+                dateInputs[i].focus();
+                return;
+            }
+
+            const previous = new Date(dates[i - 1] + "T00:00:00");
+            const current = new Date(dates[i] + "T00:00:00");
+
+            const interval = Math.round(
+                (current - previous) / 86400000
+            );
+
+            if (interval < 15 || interval > 60) {
+                event.preventDefault();
+                alert("Cycle intervals must be between 15 and 60 days.");
+                dateInputs[i].focus();
+                return;
+            }
+        }
+    });
+</script>
+
+
+</body>
+</html>

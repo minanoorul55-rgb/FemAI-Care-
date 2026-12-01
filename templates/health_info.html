@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FemAI - Women's Health</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        :root {
+            {% if theme == "Rose" %}
+            --page-bg: #FFF7FA;
+            --primary: #D96C9B;
+            --dark: #963E68;
+            --soft: #FFEAF2;
+            --border: #F5DCE7;
+
+            {% elif theme == "Peach" %}
+            --page-bg: #FFF8F3;
+            --primary: #E58C63;
+            --dark: #A95535;
+            --soft: #FFF0E5;
+            --border: #F3DFD2;
+
+            {% elif theme == "Blue" %}
+            --page-bg: #F4F8FF;
+            --primary: #5689D8;
+            --dark: #315C9B;
+            --soft: #EAF2FF;
+            --border: #DCE8FA;
+
+            {% else %}
+            --page-bg: #F8F6FF;
+            --primary: #8055D9;
+            --dark: #51358F;
+            --soft: #F0EAFF;
+            --border: #E5DCF7;
+            {% endif %}
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--page-bg);
+            color: #393047;
+        }
+
+        .health-container {
+            width: min(1100px, 92%);
+            margin: auto;
+            padding: 25px 0 40px;
+        }
+
+        .health-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: white;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            padding: 10px 17px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .back-btn:hover {
+            background: var(--soft);
+        }
+
+        .health-hero {
+            background: linear-gradient(
+                120deg,
+                var(--dark),
+                var(--primary)
+            );
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(80, 50, 100, 0.12);
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: rgba(255,255,255,0.17);
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .health-hero h1 {
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.2;
+            margin: 5px 0 15px;
+        }
+
+        .health-hero p {
+            color: #f5edff;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .hero-icon {
+            flex-shrink: 0;
+            width: 125px;
+            height: 125px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+        }
+
+        .section-heading {
+            margin: 35px 0 18px;
+        }
+
+        .section-heading h2 {
+            margin: 0 0 7px;
+            color: var(--dark);
+            font-size: 25px;
+        }
+
+        .section-heading p {
+            color: #80758e;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .health-card {
+            background: white;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 19px;
+            box-shadow: 0 5px 18px rgba(65, 42, 88, 0.045);
+            transition: 0.2s;
+            min-width: 0;
+        }
+
+        .health-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(65, 42, 88, 0.09);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            background: var(--soft);
+            font-size: 25px;
+        }
+
+        .pink-icon {
+            background: #fff0f4;
+        }
+
+        .peach-icon {
+            background: #fff0e5;
+        }
+
+        .blue-icon {
+            background: #eaf3ff;
+        }
+
+        .card-top h2 {
+            margin: 0;
+            font-size: 19px;
+            color: var(--dark);
+        }
+
+        .health-card h3 {
+            color: var(--primary);
+            font-size: 16px;
+            margin: 20px 0 7px;
+        }
+
+        .health-card p,
+        .health-card li {
+            color: #746b7e;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .health-card p {
+            margin: 0 0 10px;
+        }
+
+        .phase-item {
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .phase-item summary {
+            cursor: pointer;
+            padding: 15px;
+            background: var(--soft);
+            color: var(--dark);
+            font-weight: 650;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .phase-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .phase-item summary::after {
+            content: "+";
+            font-size: 22px;
+            color: var(--primary);
+        }
+
+        .phase-item[open] summary::after {
+            content: "−";
+        }
+
+        .phase-content {
+            padding: 15px;
+            background: white;
+        }
+
+        .phase-content p {
+            margin: 0;
+        }
+
+        .health-list {
+            padding-left: 20px;
+            margin: 10px 0 0;
+        }
+
+        .health-list li {
+            padding-left: 4px;
+            margin-bottom: 9px;
+        }
+
+        .warning-card {
+            border-left: 5px solid #dc8a53;
+            background: #fffaf5;
+        }
+
+        .health-note {
+            background: var(--soft);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 17px;
+            margin-top: 25px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .note-icon {
+            font-size: 25px;
+        }
+
+        .health-note strong {
+            display: block;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .health-note p {
+            margin: 0;
+            color: #6f6080;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .health-footer {
+            text-align: center;
+            color: #9488a1;
+            font-size: 13px;
+            margin-top: 28px;
+        }
+
+        @media (max-width: 650px) {
+            .health-hero {
+                padding: 26px 22px;
+            }
+
+            .hero-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 40px;
+            }
+
+            .health-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .health-card {
+                padding: 19px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .hero-icon {
+                display: none;
+            }
+
+            .health-nav {
+                align-items: flex-start;
+            }
+
+            .brand {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="health-container">
+
+    <nav class="health-nav">
+        <div class="brand">💜 FemAI</div>
+
+        <a class="back-btn" href="{{ url_for('dashboard') }}">
+            ← Dashboard
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+
+    <section class="health-hero">
+
+        <div class="hero-text">
+
+            <span class="hero-label">
+                YOUR WELLNESS GUIDE
+            </span>
+
+            <h1>Your Health,<br>Your Power 💜</h1>
+
+            <p>
+                Understand your menstrual cycle, learn about common
+                health conditions and discover ways to care for yourself.
+            </p>
+
+        </div>
+
+        <div class="hero-icon">🌸</div>
+
+    </section>
+
+    <!-- Menstrual Cycle -->
+
+    <div class="section-heading">
+        <h2>🌙 Understand Your Cycle</h2>
+        <p>Explore the four phases of the menstrual cycle.</p>
+    </div>
+
+    <section class="health-grid">
+
+        <div class="health-card">
+
+            <div class="card-top">
+                <div class="card-icon pink-icon">🩸</div>
+                <h2>Menstrual Cycle Phases</h2>
+            </div>
+
+            <details class="phase-item">
+                <summary>🌸 Menstrual Phase</summary>
+                <div class="phase-content">
+                    <p>
+                        The uterus lining leaves the body as menstrual
+                        blood. Cramps and tiredness may occur.
+                    </p>
+                </div>
+            </details>
+
+            <details class="phase-item">
+                <summary>🌱 Follicular Phase</summary>
+                <div class="phase-content">
+                    <p>
+                        The body develops a follicle containing an egg,
+                        and the uterus lining starts growing again.
+                    </p>
+                </div>
+            </details>
+
+            <details class="phase-item">
+                <summary>✨ Ovulation Phase</summary>
+                <div class="phase-content">
+                    <p>
+                        An ovary releases an egg. The timing can vary
+                        from person to person and between cycles.
+                    </p>
+                </div>
+            </details>
+
+            <details class="phase-item">
+                <summary>🌙 Luteal Phase</summary>
+                <div class="phase-content">
+                    <p>
+                        The body prepares for a possible pregnancy.
+                        Bloating, breast tenderness and mood changes
+                        may occur.
+                    </p>
+                </div>
+            </details>
+
+        </div>
+
+        <div class="health-card">
+
+            <div class="card-top">
+                <div class="card-icon">💗</div>
+                <h2>Cycle Care Tips</h2>
+            </div>
+
+            <h3>During Your Period</h3>
+            <p>
+                Rest when needed, drink enough water and consider a
+                warm compress for mild cramps.
+            </p>
+
+            <h3>Track Your Symptoms</h3>
+            <p>
+                Record your period dates, pain, mood and other symptoms
+                to help you notice patterns.
+            </p>
+
+            <h3>Listen to Your Body</h3>
+            <p>
+                Every cycle is different. Seek medical advice if symptoms
+                are severe, persistent or unusual for you.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Common Conditions -->
+
+    <div class="section-heading">
+        <h2>🩺 Common Health Conditions</h2>
+        <p>Learn about common menstrual problems and related conditions.</p>
+    </div>
+
+    <section class="health-grid">
+
+        <div class="health-card">
+
+            <div class="card-top">
+                <div class="card-icon pink-icon">🌷</div>
+                <h2>Period Problems</h2>
+            </div>
+
+            <h3>Painful Periods</h3>
+            <p>
+                Period cramps are common. Severe pain that affects
+                daily activities should be checked by a doctor.
+            </p>
+
+            <h3>Heavy Bleeding</h3>
+            <p>
+                Very heavy or prolonged bleeding may cause iron
+                deficiency, anaemia, tiredness and weakness.
+            </p>
+
+            <h3>Irregular Periods</h3>
+            <p>
+                Periods may come early, late or sometimes be missed.
+                Stress, hormonal changes and other conditions may
+                contribute.
+            </p>
+
+        </div>
+
+        <div class="health-card">
+
+            <div class="card-top">
+                <div class="card-icon peach-icon">🌼</div>
+                <h2>Hormonal & Uterine Conditions</h2>
+            </div>
+
+            <h3>PCOS</h3>
+            <p>
+                Polycystic ovary syndrome is a hormonal condition that
+                may cause irregular periods, acne and extra facial or
+                body hair.
+            </p>
+
+            <h3>Endometriosis</h3>
+            <p>
+                Tissue similar to the uterus lining grows outside the
+                uterus and may cause significant pain.
+            </p>
+
+            <h3>Fibroids</h3>
+            <p>
+                Usually non-cancerous growths in the uterus that may
+                cause heavy bleeding or pelvic pressure.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Pregnancy -->
+
+    <div class="section-heading">
+        <h2>🤰 Pregnancy & Wellbeing</h2>
+        <p>Basic information to help you understand your body.</p>
+    </div>
+
+    <section class="health-grid">
+
+        <div class="health-card">
+
+            <div class="card-top">
+                <div class="card-icon pink-icon">🤍</div>
+                <h2>Pregnancy Basics</h2>
+            </div>
+
+            <p>
+                Pregnancy can occur when a sperm fertilises an egg.
+                A missed period can be an early sign, but it does not
+                confirm pregnancy.
+            </p>
+
+            <p>
+                A home pregnancy test can help check whether someone
+                is pregnant. Follow the test instructions and consult
+                a healthcare professional when needed.
+            </p>
+
+        </div>
+
+        <div class="health-card">
+
+            <div class="card-top">
+                <div class="card-icon blue-icon">🫶</div>
+                <h2>Possible Complications</h2>
+            </div>
+
+            <ul class="health-list">
+                <li>Heavy bleeding may lead to iron deficiency and anaemia.</li>
+                <li>Severe period pain may affect college, work and daily life.</li>
+                <li>Some conditions may affect ovulation or fertility.</li>
+                <li>Ongoing symptoms may affect emotional wellbeing.</li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- Warning Signs -->
+
+    <div class="section-heading">
+        <h2>⚠️ When to Seek Medical Help</h2>
+    </div>
+
+    <div class="health-card warning-card">
+
+        <p>
+            Do not ignore symptoms that are severe or unusual for you.
+            Seek medical advice for:
+        </p>
+
+        <ul class="health-list">
+            <li>Severe or worsening pelvic or period pain.</li>
+            <li>Very heavy bleeding, especially with dizziness or weakness.</li>
+            <li>Fainting or difficulty staying conscious.</li>
+            <li>Possible pregnancy with severe pain or bleeding.</li>
+        </ul>
+
+        <p style="margin-top: 12px;">
+            Seek urgent medical care for fainting, severe pain or
+            heavy bleeding accompanied by weakness or dizziness.
+        </p>
+
+    </div>
+
+    <!-- Disclaimer -->
+
+    <div class="health-note">
+
+        <div class="note-icon">💜</div>
+
+        <div>
+            <strong>A gentle reminder</strong>
+
+            <p>
+                This page provides general educational information and
+                cannot diagnose diseases or replace medical advice.
+                FemAI's cycle and phase predictions are estimates, not
+                medical diagnoses. Consult a qualified healthcare
+                professional for personal medical concerns.
+            </p>
+        </div>
+
+    </div>
+
+    <footer class="health-footer">
+        Made with 💜 by FemAI · Your health matters.
+    </footer>
+
+</div>
+
+</body>
+</html>
